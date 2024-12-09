@@ -111,28 +111,34 @@ function renderOptions(options, correctStudent) {
     });
 }
 
-// Hantera svar
 function handleAnswer(selected, correct, button) {
+    // Inaktivera alla knappar så att användaren inte kan välja fler alternativ
     Array.from(optionsContainer.children).forEach(btn => (btn.disabled = true));
 
+    // Om användaren valde rätt svar
     if (selected === correct) {
         correctAnswers++;
         messageElement.textContent = "Rätt svar! Bra jobbat!";
         messageElement.className = "text-success";
+
+        // Markera rätt svar som grön
+        button.classList.add("btn-success");
     } else {
         messageElement.textContent = `Fel svar! Rätt svar är: ${correct}`;
         messageElement.className = "text-danger";
 
-        // Markera rätt svar
+        // Markera fel svar som röd
+        button.classList.add("btn-danger");
+
+        // Markera rätt svar som grön
         Array.from(optionsContainer.children).forEach(btn => {
             if (btn.textContent === correct) {
                 btn.classList.add("btn-success");
-            } else if (btn.textContent === selected) {
-                btn.classList.add("btn-danger");
             }
         });
     }
 
+    // Gå vidare till nästa fråga efter en kort paus
     setTimeout(() => {
         currentQuestionIndex++;
         showQuestion();

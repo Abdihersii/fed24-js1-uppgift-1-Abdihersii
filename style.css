@@ -15,16 +15,13 @@ body {
 
 img {
     max-width: 150px;
-    border: 5px solid #ffa500; /* Orange ram */
+    border: 5px solid #004cff; 
     border-radius: 50%;
 }
 
 button {
     padding: 10px 15px;
     color: #ffffff; /* Vit text */
-    background-color: #555555; /* Grå bakgrund */
-    border: 2px solid #444444; /* Mörkare grå kant */
-    border-radius: 5px;
     cursor: pointer;
     box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.4), inset -2px -2px 5px rgba(255, 255, 255, 0.1); /* Insmälld skugga */
     transition: all 0.3s ease; /* Mjuk övergång */
@@ -42,12 +39,12 @@ button:active {
 }
 
 .correct-answer {
-    background-color: green !important;
+    background-color: green !important; /* Grön bakgrund för rätt svar */
     color: white;
 }
 
 .incorrect-answer {
-    background-color: red !important;
+    background-color: red !important; /* Röd bakgrund för fel svar */
     color: white;
 }
 
@@ -65,22 +62,4 @@ button:active {
 
 .fade-out {
     animation: fadeOut 0.5s ease-in-out;
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
-}
-
-@keyframes fadeOut {
-    from {
-        opacity: 1;
-    }
-    to {
-        opacity: 0;
-    }
 }

@@ -1,0 +1,74 @@
+body {
+    background-color: #121212; /* Mörk bakgrund */
+    color: #ffffff; /* Vit text */
+    font-family: 'Times New Roman', Times, serif, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-rows: auto auto auto;
+    gap: 20px;
+    text-align: center;
+    padding: 20px;
+}
+
+img {
+    max-width: 150px;
+    border: 5px solid #ffa500; /* Orange ram */
+    border-radius: 50%;
+    justify-self: center;
+}
+
+#options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 15px;
+}
+
+button {
+    padding: 10px 15px;
+    color: #ffffff;
+    background-color: #646464; /* Mörkgrå */
+    border: 2px solid #ffa500; /* Orange gräns */
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #ffa500; /* Orange bakgrund vid hover */
+    color: #000000;
+}
+
+.correct-answer {
+    background-color: rgba(0, 255, 0, 0.3); /* Grön bakgrund för rätt svar */
+}
+
+.blink-red {
+    animation: blink-red 0.5s ease-in-out 2;
+}
+
+.blink-green {
+    animation: blink-green 0.5s ease-in-out 2;
+}
+
+@keyframes blink-red {
+    0%, 100% {
+        background-color: transparent;
+    }
+    50% {
+        background-color: rgba(255, 0, 0, 0.5);
+    }
+}
+
+@keyframes blink-green {
+    0%, 100% {
+        background-color: transparent;
+    }
+    50% {
+        background-color: rgba(0, 255, 0, 0.5);
+    }
+}

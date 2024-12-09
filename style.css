@@ -1,5 +1,5 @@
 body {
-    background-color: #121212; /* Mörk bakgrund */
+    background-color: #000000; /* Mörk bakgrund */
     color: #ffffff; /* Vit text */
     font-family: 'Times New Roman', Times, serif, sans-serif;
     margin: 0;
@@ -9,9 +9,6 @@ body {
 .container {
     max-width: 800px;
     margin: 0 auto;
-    display: grid;
-    grid-template-rows: auto auto auto;
-    gap: 20px;
     text-align: center;
     padding: 20px;
 }
@@ -20,55 +17,70 @@ img {
     max-width: 150px;
     border: 5px solid #ffa500; /* Orange ram */
     border-radius: 50%;
-    justify-self: center;
-}
-
-#options {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-    gap: 15px;
 }
 
 button {
     padding: 10px 15px;
-    color: #ffffff;
-    background-color: #646464; /* Mörkgrå */
-    border: 2px solid #ffa500; /* Orange gräns */
+    color: #ffffff; /* Vit text */
+    background-color: #555555; /* Grå bakgrund */
+    border: 2px solid #444444; /* Mörkare grå kant */
     border-radius: 5px;
     cursor: pointer;
+    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.4), inset -2px -2px 5px rgba(255, 255, 255, 0.1); /* Insmälld skugga */
+    transition: all 0.3s ease; /* Mjuk övergång */
 }
 
 button:hover {
-    background-color: #ffa500; /* Orange bakgrund vid hover */
-    color: #000000;
+    background-color: #666666; /* Lätt ljusare grå vid hover */
+    border-color: #555555; /* Lätt mörkare grå kant vid hover */
+    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.4), inset -1px -1px 3px rgba(255, 255, 255, 0.1); /* Insmälld skugga vid hover */
+}
+
+button:active {
+    background-color: #444444; /* Mörkare grå vid klick */
+    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.6), inset -2px -2px 5px rgba(255, 255, 255, 0.2); /* Djupare insmälld effekt */
 }
 
 .correct-answer {
-    background-color: rgba(0, 255, 0, 0.3); /* Grön bakgrund för rätt svar */
+    background-color: green !important;
+    color: white;
 }
 
-.blink-red {
-    animation: blink-red 0.5s ease-in-out 2;
+.incorrect-answer {
+    background-color: red !important;
+    color: white;
 }
 
-.blink-green {
-    animation: blink-green 0.5s ease-in-out 2;
+.text-success {
+    color: green;
 }
 
-@keyframes blink-red {
-    0%, 100% {
-        background-color: transparent;
+.text-danger {
+    color: red;
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.fade-out {
+    animation: fadeOut 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
     }
-    50% {
-        background-color: rgba(255, 0, 0, 0.5);
+    to {
+        opacity: 1;
     }
 }
 
-@keyframes blink-green {
-    0%, 100% {
-        background-color: transparent;
+@keyframes fadeOut {
+    from {
+        opacity: 1;
     }
-    50% {
-        background-color: rgba(0, 255, 0, 0.5);
+    to {
+        opacity: 0;
     }
 }

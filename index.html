@@ -13,11 +13,16 @@
     <div class="container py-5 text-center">
         <div id="settings">
             <h1 class="mb-4">Gissa klasskompisen</h1>
-            <button id="startGame" class="btn btn-success">Starta spelet</button>
+            <div id="settings">
+                <h3>Antal frågor?</h3>
+                <input id="questionsInput" type="number" min="1" max="26" placeholder="HÄR!" class="form-control w-25 mx-auto mb-3" />
+                <p id="settingsMessage" class="text-danger"></p>
+                <button id="startGame" class="btn btn-success">Starta Spelet</button>
+            </div>
         </div>
         <div id="game" class="d-none">
             <h2 id="questionNumber" class="mb-3"></h2>
-            <img id="studentImage" class="img-fluid rounded-circle my-4" alt="Student" />
+            <img id="studentImage" class="img-fluid rounded-circle my-4 fade-in" alt="Student" />
             <div id="options" class="mb-3 d-flex flex-wrap justify-content-center">
                 <!-- Alternativ genereras här -->
             </div>
@@ -29,6 +34,6 @@
             <button id="restartGame" class="btn btn-warning mt-3">Starta om</button>
         </div>
     </div>
-    <script src="script.js"></script>
+    <script src="scripten.js"></script>
 </body>
 </html>

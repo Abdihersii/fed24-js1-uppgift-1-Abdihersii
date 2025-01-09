@@ -1,6 +1,8 @@
 body {
-    background-color: #000000; /* Mörk bakgrund */
-    color: #ffffff; /* Vit text */
+    background-color: #000000;
+    /* Mörk bakgrund */
+    color: #ffffff;
+    /* Vit text */
     font-family: 'Times New Roman', Times, serif, sans-serif;
     margin: 0;
     padding: 0;
@@ -13,38 +15,105 @@ body {
     padding: 20px;
 }
 
+#results,
+#settings {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Centrerar horisontellt */
+    justify-content: center;
+    /* Centrerar vertikalt */
+    height: 100vh;
+    /* Se till att höjden täcker hela visningsområdet */
+    text-align: center;
+    /* Centrera texten */
+    padding: 20px;
+}
+#results {
+    padding: 50px 20px;
+    max-width: 900px; /* Större bredd */
+    margin: 0 auto;
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.8); /* Mörk bakgrund */
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+#results h2 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+#resultMessage {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+}
+
+#restartGame {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    width: auto;
+}
+
+@media (min-width: 768px) {
+    #results h2 {
+        font-size: 3.5rem;
+    }
+
+    #resultMessage {
+        font-size: 2rem;
+    }
+
+    #restartGame {
+        font-size: 1.5rem;
+        padding: 20px 40px;
+    }
+}
 img {
-    max-width: 150px;
-    border: 5px solid #004cff; 
+
+    max-width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border: 5px solid #004cff;
     border-radius: 50%;
 }
 
 button {
     padding: 10px 15px;
-    color: #ffffff; /* Vit text */
+    color: #ffffff;
+    /* Vit text */
     cursor: pointer;
-    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.4), inset -2px -2px 5px rgba(255, 255, 255, 0.1); /* Insmälld skugga */
-    transition: all 0.3s ease; /* Mjuk övergång */
+    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.4), inset -2px -2px 5px rgba(255, 255, 255, 0.1);
+    /* Insmälld skugga */
+    transition: all 0.3s ease;
+    /* Mjuk övergång */
 }
 
 button:hover {
-    background-color: #666666; /* Lätt ljusare grå vid hover */
-    border-color: #555555; /* Lätt mörkare grå kant vid hover */
-    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.4), inset -1px -1px 3px rgba(255, 255, 255, 0.1); /* Insmälld skugga vid hover */
+    background-color: #666666;
+    /* Lätt ljusare grå vid hover */
+    border-color: #555555;
+    /* Lätt mörkare grå kant vid hover */
+    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.4), inset -1px -1px 3px rgba(255, 255, 255, 0.1);
+    /* Insmälld skugga vid hover */
 }
 
 button:active {
-    background-color: #444444; /* Mörkare grå vid klick */
-    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.6), inset -2px -2px 5px rgba(255, 255, 255, 0.2); /* Djupare insmälld effekt */
+    background-color: #444444;
+    /* Mörkare grå vid klick */
+    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.6), inset -2px -2px 5px rgba(255, 255, 255, 0.2);
+    /* Djupare insmälld effekt */
 }
 
 .correct-answer {
-    background-color: green !important; /* Grön bakgrund för rätt svar */
+    background-color: green !important;
+    /* Grön bakgrund för rätt svar */
     color: white;
 }
 
 .incorrect-answer {
-    background-color: red !important; /* Röd bakgrund för fel svar */
+    background-color: red !important;
+    /* Röd bakgrund för fel svar */
     color: white;
 }
 
@@ -62,4 +131,48 @@ button:active {
 
 .fade-out {
     animation: fadeOut 0.5s ease-in-out;
+}
+
+img {
+    max-width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+}
+
+#options button {
+    width: 100%;
+    /* Full bredd på mindre skärmar */
+}
+
+@media (min-width: 768px) {
+    #options button {
+        width: auto;
+        /* Anpassad bredd på större skärmar */
+    }
+}
+
+/* För mindre skärmar */
+#options button {
+    width: 100%;
+    /* Full bredd på mindre skärmar */
+    padding: 12px 20px;
+    /* Komfortabel padding på knappar */
+    font-size: 16px;
+    /* Anpassad textstorlek */
+    margin-bottom: 10px;
+    /* Lite avstånd mellan knappar */
+}
+
+/* För skärmar större än 768px (t.ex. desktop) */
+@media (min-width: 768px) {
+    #options button {
+        width: auto;
+        /* Justera knapparnas bredd till auto på större skärmar */
+        padding: 20px 40px;
+        /* Större padding på större skärmar */
+        font-size: 18px;
+        /* Större textstorlek på desktop */
+        margin-bottom: 15px;
+        /* Lite mer avstånd mellan knappar */
+    }
 }

@@ -14,6 +14,7 @@ const messageElement = document.getElementById("message");
 const resultMessage = document.getElementById("resultMessage");
 const restartGameButton = document.getElementById("restartGame");
 const questionsInput = document.getElementById("questionsInput");
+questionsInput.max = String(students.length);
 
 // Blandar array
 function shuffleArray(array) {
@@ -36,9 +37,13 @@ function startGame() {
     selectedQuestions <= 0 ||
     selectedQuestions > students.length
   ) {
-    alert(`Ange ett giltigt antal frågor mellan 1 och ${students.length}.`);
+    document.getElementById("settingsMessage").textContent =
+      `Ange ett antal mellan 1 och ${students.length}.`;
+    questionsInput.focus();
     return;
   }
+
+  document.getElementById("settingsMessage").textContent = "";
 
   totalQuestions = selectedQuestions;
   currentRound = shuffleArray([...students]).slice(0, totalQuestions);
@@ -137,17 +142,17 @@ function showResults() {
   let performanceMessage = "";
 
   if (percentage === 100) {
-    performanceMessage = "De måste vara Jojo da proffesahh!";
+    performanceMessage = "Alla rätt. Stark insats!";
   } else if (percentage >= 80) {
-    performanceMessage = "REEEAL bad man 😎";
+    performanceMessage = "Mycket bra resultat.";
   } else if (percentage >= 60) {
     performanceMessage = "Bra jobbat!";
   } else if (percentage >= 50) {
-    performanceMessage = "sumtimes maybe good,sumtimes maybe shit.";
+    performanceMessage = "Fortsätt öva så blir det fler rätt.";
   } else if (percentage >= 25) {
     performanceMessage = "Har du gissat dig fram?";
   } else {
-    performanceMessage = "LOOOL";
+    performanceMessage = "Gör ett nytt försök när du vill.";
   }
 
   resultMessage.textContent = `Du hade ${correctAnswers} rätt av ${totalQuestions}. ${performanceMessage}`;
@@ -159,6 +164,10 @@ questionsInput.addEventListener("keydown", (event) => {
   if (event.key === "Enter") {
     startGame();
   }
+});
+
+questionsInput.addEventListener("input", () => {
+  document.getElementById("settingsMessage").textContent = "";
 });
 
 // Starta spelet när knappen klickas

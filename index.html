@@ -4,7 +4,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz-spel</title>
+    <meta name="theme-color" content="#11151d">
+    <meta name="description" content="Ett quiz där du känner igen klasskamraterna från deras bilder.">
+    <link rel="canonical" href="https://abdihersii.github.io/fed24-js1-uppgift-1-Abdihersii/">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Gissa klasskompisen — Quiz">
+    <meta property="og:description" content="Ett quiz där du känner igen klasskamraterna från deras bilder.">
+    <meta property="og:url" content="https://abdihersii.github.io/fed24-js1-uppgift-1-Abdihersii/">
+    <meta property="og:image" content="https://abdihersii.github.io/fed24-js1-uppgift-1-Abdihersii/social-preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Gissa klasskompisen — Quiz">
+    <meta name="twitter:description" content="Ett quiz där du känner igen klasskamraterna från deras bilder.">
+    <meta name="twitter:image" content="https://abdihersii.github.io/fed24-js1-uppgift-1-Abdihersii/social-preview.png">
+    <title>Gissa klasskompisen — Quiz</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -13,9 +26,11 @@
     <!-- Inställningar för spelet -->
     <div id="settings" class="container py-5 text-center">
         <h1 class="mb-4">Gissa klasskompisen</h1>
-        <input id="questionsInput" type="number" min=1 placeholder="Ange antal frågor"
+        <label for="questionsInput" class="form-label">Antal frågor</label>
+        <input id="questionsInput" type="number" min="1" required placeholder="Ange antal frågor"
+            aria-describedby="settingsMessage"
             class="form-control form-control-lg w-50 mx-auto mb-3" />
-        <p id="settingsMessage" class="text-danger"></p>
+        <p id="settingsMessage" class="text-danger" role="status" aria-live="polite"></p>
         <button id="startGame" class="btn btn-dark btn-lg">Starta Spelet</button>
     </div>
 
@@ -25,14 +40,14 @@
         <h2 id="questionNumber" class="mb-3">Frågor</h2>
         <img id="studentImage" class="img-fluid rounded-circle my-4 fade-in" alt="Student" />
         <div id="options" class="mb-3 d-flex flex-wrap justify-content-center gap-2"></div>
-        <p id="message" class="fw-bold"></p>
+        <p id="message" class="fw-bold" role="status" aria-live="polite"></p>
     </div>
 
     <!-- Resultat -->
     <div id="results"
         class="d-none container py-5 d-flex flex-column align-items-center justify-content-center text-center">
         <h2>Resultat</h2>
-        <p id="resultMessage" class="fw-bold"></p>
+        <p id="resultMessage" class="fw-bold" role="status" aria-live="polite"></p>
         <button id="restartGame" class="btn btn-dark btn-lg">Starta om</button>
     </div>
     <script src="students.js"></script>
